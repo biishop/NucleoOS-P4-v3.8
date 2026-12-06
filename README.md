@@ -19,6 +19,9 @@
 > - **Never install the official OTA updates on a v3.x board** — they are v0/v1 builds; keep
 >   updating from this fork's sources instead
 >
+> **Ready-to-flash binaries: [`prebuilt/`](prebuilt/)** — no toolchain needed
+> (`esptool --chip esp32p4 --port COM_X write-flash 0x0 nucleos-p4-v3-full.bin`).
+>
 > Everything below is the upstream README.
 
 **NucleoOS turns the Guition JC1060P470C (ESP32-P4, 7", 1024×600) into a small computer you can
