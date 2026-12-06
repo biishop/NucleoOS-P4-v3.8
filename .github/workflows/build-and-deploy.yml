@@ -1,0 +1,37 @@
+name: Build and Deploy ESP32-P4
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      # Tout se passe dans le conteneur ESP-IDF : fetch WAMR, build, merge.
+      # v5.5.6 obligatoire : les révisions P4 v3.x ne bootent pas avec <= 5.5.2.
+      - name: Compiler (ESP-IDF v5.5.6) et fusionner en un seul .bin (0x0)
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.5.6
+          target: esp32p4
+          command: |
+            sh tools/ci/fetch_wamr.sh
+            idf.py build
+            cd build && esptool.py --chip esp32p4 merge_bin -o ../docs/nucleos-p4-v3-full.bin @flash_args
+
+      - name: Publier le binaire dans le dossier docs
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" docs build || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/nucleos-p4-v3-full.bin
+          git commit -m "Mise à jour automatique du firmware" || exit 0
+          git push

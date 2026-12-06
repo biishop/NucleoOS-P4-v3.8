@@ -1,0 +1,13 @@
+{
+  "name": "NucleoOS-P4 v3 (ESP32-P4 rev 3.x)",
+  "version": "3.8.1",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-P4",
+      "parts": [
+        { "path": "nucleos-p4-v3-full.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

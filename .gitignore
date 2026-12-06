@@ -19,6 +19,7 @@ flasher_args.json
 
 # ─── Firmware binaries ─────────────────────────────────────
 *.bin
+!docs/nucleos-p4-v3-full.bin
 *.elf
 *.map
 *.o

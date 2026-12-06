@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Installateur Firmware ESP32-P4</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+      background: #f9fafb;
+      color: #111827;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .note {
+      font-size: 0.9em;
+      color: #6b7280;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Firmware ESP32-P4</h1>
+    <p>Branchez votre carte en USB-C et cliquez ci-dessous pour installer le firmware.</p>
+    
+    <esp-web-install-button manifest="./manifest.json">
+      <button slot="activate">Connecter & Installer</button>
+      <span slot="unsupported">Votre navigateur n'est pas compatible. Utilisez Chrome ou Edge sur ordinateur.</span>
+      <span slot="not-allowed">Erreur : la page doit être ouverte en HTTPS.</span>
+    </esp-web-install-button>
+
+    <p class="note">Si la connexion échoue : maintenez <strong>BOOT</strong>, appuyez sur <strong>RST</strong>, puis relâchez BOOT.</p>
+  </div>
+</body>
+</html>
