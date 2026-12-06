@@ -16,6 +16,9 @@
 >   52 MHz, hsync 24/136/160, `esp_lcd_jd9165` bumped to 2.x
 > - **Build with ESP-IDF v5.5.6 or newer** — 5.5.2's early rev-3 support cold-boot-fails on
 >   rev 3.2 (USB never enumerates, flash writes corrupt)
+> - `CONFIG_SPIRAM_PRE_CONFIGURE_MEMORY_PROTECTION=n` — IDF 5.5.6's rev-3 PMP setup makes the
+>   PSRAM heap non-executable, which crashed every AOT app from the store (Python, …) with an
+>   Instruction access fault; this restores upstream's PSRAM behavior
 > - **Never install the official OTA updates on a v3.x board** — they are v0/v1 builds; keep
 >   updating from this fork's sources instead
 >
